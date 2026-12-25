@@ -33,7 +33,7 @@
 
 ## 文件
 
-- `paper/`：两份 PDF。一份是[最早的 8 页论文](paper/paper.pdf)，里面讲证明状态的那段早于上面的 Lean 工作。另一份是[3 页短文](paper/ONE_HELPER_NOTE.pdf)，讲 `2w−9 ≤ W(w) ≤ 2w`。文中实验命令和材料链接对应当时的完整研究目录。
+- `paper/`：两份 PDF。一份是[最早的 8 页论文](paper/paper.pdf)，里面讲证明状态的那段早于上面的 Lean 工作，第 8 页的复现说明指向未收入本仓库的完整研究目录。另一份是[3 页短文](paper/ONE_HELPER_NOTE.pdf)，讲 `2w−9 ≤ W(w) ≤ 2w`。文中实验命令和材料链接对应当时的完整研究目录。
 - [`lean/`](lean/)：Lean 4.19.0 工程。装好 [elan](https://github.com/leanprover/elan) 后，在 `lean/` 里运行 `lake build` 就能自己检查，构建时会打印每条主定理依赖的公理。
 
 3 页短稿写于实验的第一阶段。当时 83 个滤波器中还有 2 个没求出最优值，另有 851 组 FFT 系数只得到了下界。[后续的电路实验](../dsp-coefficients/README.zh-CN.md)补齐了这两项结果，其中 851 组 FFT 系数每组都恰好需要六次加减。

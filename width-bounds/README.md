@@ -36,7 +36,7 @@ The two-target classification in the 8-page paper is only partly formalized. A s
 ## What's in here
 
 - `paper/` has two PDFs:
-  - the [original 8-page paper](paper/paper.pdf), whose paragraph on proof status predates the Lean work above;
+  - the [original 8-page paper](paper/paper.pdf), whose paragraph on proof status predates the Lean work above and whose replay instructions on page 8 refer to a larger archive not included here;
   - a [3-page note](paper/ONE_HELPER_NOTE.pdf) with the `2w − 9 ≤ W(w) ≤ 2w` result. Its commands and artifact links refer to the larger research archive.
 - [`lean/`](lean/) is the Lean 4.19.0 project. To check it yourself, install [elan](https://github.com/leanprover/elan), then run `lake build` inside `lean/`. The build prints the axioms each main theorem depends on.
 
