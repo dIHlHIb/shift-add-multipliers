@@ -18,7 +18,7 @@ python3 reproduce.py --lean /path/to/lean
 (cd proof && lake build)
 ```
 
-The first command reruns the arithmetic experiments and checks the proofs in a temporary directory. The second builds just the proof library. To check it with a second kernel, use the work directory created by the full run above. Both commands below write their objects and logs there. Use matching versions of the verifier, compiler and standard library.
+The first command reruns the arithmetic experiments and checks the proofs in a temporary directory. The second builds just the proof library. To check it with a second kernel, use the work directory created by the full run above. Both commands below write their objects and logs there. Use matching versions of the verifier, compiler and standard library. The later lower-bound files (`Lower`, `Early`, `FFTLower`, `SingleLower`, `FourLower`, `FilterLower`, `LongLower`) are outside both commands and outside `lake build`. Check them with `sh check-lower.sh`.
 
 ```sh
 (

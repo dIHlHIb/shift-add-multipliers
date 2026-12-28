@@ -35,7 +35,53 @@ A little, sometimes. We picked all 29 six-addition pairs from the 128-point tabl
 - Two C++ searches independently rule out five additions for all 851 six-addition FFT sets. Two searches also establish the lower bounds for VINOD03_26B and YEUNG04_40. The other entries use counting arguments, closure checks or smaller modular searches, as detailed in the ledgers.
 - A third implementation checked 25 FFT cases, including one deliberately chosen edge case. It checked neither filter lower bound. The integer circuits for both filters were independently replayed.
 
-[EVIDENCE.md](EVIDENCE.md) has the details.
+[EVIDENCE.md](EVIDENCE.md) describes the original evidence.
+
+### Additional lower-bound proofs
+
+Run `sh check-lower.sh` here with Lean 4.19.0. This checks the new files
+and their dependencies one at a time. The additional proofs are
+AI-generated, with no human review. Author dIHlHIb.
+
+In [Lower.lean](proof/Lower.lean), `DSPLower.search_spec` proves both
+directions of the equivalence between a Boolean search and `fitsMod`.
+The algorithm tries every residue and every ordered pair of available
+parents, allowing reuse, and every shift in the period. When the remaining
+distinct missing targets fill all remaining slots, cardinality forces
+the next label to be one of them. A negative search at period p > 1
+modulo 2^p−1 rules out an unrestricted circuit by `mersenne_exclusion`.
+
+`DSPLower.checker_spec` combines an upper circuit with a modular
+exclusion, a count of distinct non-source targets, or a target-only cut.
+For a cut the certificate grants a set of labels containing fewer than
+all targets and the checker rules out every possible first exit. A
+schedule with only as many slots as targets has no space for a helper.
+
+The certificates below contain the actual targets and gate lists. Names
+use the source bank and its zero-based index. Lean checks optimality of
+these explicit entries. Matching them to the original bank positions and
+upstream data is a separate transcription check.
+
+* [FFTLower](proof/FFTLower.lean) covers 33 FFT sets by counting and modular exclusion.
+* [SingleLower](proof/SingleLower.lean) excludes two gates for 101, 151
+  and 201 using periods 7, 8 and 8. Together the FFT files cover all
+  36 sets with costs zero through three.
+* [FourLower](proof/FourLower.lean) covers 44 four-gate FFT pairs.
+  Its shared certificate at period 17 lists the possible first labels
+  and flags 81 forbidden target residues. [Early](proof/Early.lean)
+  solves all gate orientations for the output and proves the check covers
+  both parent orders, self-pairs and the full shift cycle. Neither target
+  can occur at the source or in the first two gates. A third gate cannot
+  produce two distinct residues.
+* [FilterLower](proof/FilterLower.lean) and [LongLower](proof/LongLower.lean)
+  cover 60 filter rows, all those with cost at most one above target count.
+
+Together these files prove the minimum for 80 of the 2,044 FFT sets and
+60 of the 83 filter rows. VINOD03_26B and YEUNG04_40 are not among them.
+
+The general search proof concerns the Lean enumerator. It does not
+verify the C++ programs, their negative logs, the remaining per-instance
+lower bounds or the width-capped exclusion.
 
 ## Using it
 

@@ -1,5 +1,7 @@
 # What each result establishes
 
+This file describes the original evidence. Lean lower-bound proofs added later, for 80 FFT sets and 60 filter rows, are listed in the [README](README.md#additional-lower-bound-proofs).
+
 | Claim | Evidence an auditor can inspect | Remaining dependency |
 |---|---|---|
 | Every one of the 2,044 Arm entries and 83 CP entries has an integer circuit at the reported cost | `Q15Atlas.all_upper` and `CPBench.all_upper` in Lean 4.19.0, the integer gate rows in both JSON ledgers, exact input hashes | `src/audit_data.py` checks the Arm source and normalized filter targets. `src/benchmark_sources.py` checks the filter targets against the upstream tables. Upper bounds alone do not establish optimality. |

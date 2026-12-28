@@ -13,4 +13,15 @@ There are two parts, done one after the other:
 
 Each folder has its own README, papers and Lean project.
 
+### Checking the additional DSP proofs
+
+Run `sh dsp-coefficients/check-lower.sh` with Lean 4.19.0.
+[Lower.lean](dsp-coefficients/proof/Lower.lean) proves that its finite
+search returns true exactly when a modular circuit exists within the
+budget. It also proves that an accepted certificate gives the minimum
+integer cost. [The DSP README](dsp-coefficients/README.md) identifies the
+certified subset. The other lower bounds still rely on the original
+evidence. These additions are AI-generated and have had no human review.
+Author dIHlHIb.
+
 The original work uses GPL-3.0-only. The [theory sources](width-bounds/THIRD_PARTY.md) and [DSP sources](dsp-coefficients/THIRD_PARTY.md) list third-party material and its terms.
